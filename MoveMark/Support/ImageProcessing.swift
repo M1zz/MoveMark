@@ -1,0 +1,37 @@
+import UIKit
+import CoreImage
+import CoreImage.CIFilterBuiltins
+
+enum ImageProcessing {
+    private static let context = CIContext()
+
+    /// Redraws the image upright at scale 1, capped to `maxDimension` pixels on the long side.
+    static func normalized(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
+        let pixelSize = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
+        let longSide = max(pixelSize.width, pixelSize.height)
+        let ratio = longSide > 0 ? min(1, maxDimension / longSide) : 1
+        let target = CGSize(width: (pixelSize.width * ratio).rounded(), height: (pixelSize.height * ratio).rounded())
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: target))
+        }
+    }
+
+    /// A fully pixelated copy of the image, clipped per annotation when drawing "가리기".
+    static func pixelated(_ image: UIImage) -> UIImage? {
+        guard let cgImage = image.cgImage else { return nil }
+        let input = CIImage(cgImage: cgImage)
+
+        let filter = CIFilter.pixellate()
+        filter.inputImage = input.clampedToExtent()
+        filter.scale = Float(max(input.extent.width, input.extent.height) / 45)
+        filter.center = .zero
+
+        guard let output = filter.outputImage?.cropped(to: input.extent),
+              let result = context.createCGImage(output, from: input.extent) else { return nil }
+        return UIImage(cgImage: result, scale: 1, orientation: .up)
+    }
+}
