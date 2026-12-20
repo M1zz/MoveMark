@@ -17,6 +17,11 @@ struct HomeView: View {
     @State private var route: Route?
     @State private var pickerItem: PhotosPickerItem?
     @State private var isLoading = false
+    @Environment(\.scenePhase) private var scenePhase
+
+    private func openSharedImage() {
+        if let data = SharedInbox.take(), let image = UIImage(data: data) { route = .editor(image) }
+    }
 
     private var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
 
@@ -85,6 +90,11 @@ struct HomeView: View {
                     if let data, let image = UIImage(data: data) { route = .editor(image) }
                 }
             }
+        }
+        // 공유하기로 들어온 이미지: 앱이 열리거나 앞으로 나올 때 꺼내 바로 편집으로 간다.
+        .onOpenURL { _ in openSharedImage() }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { openSharedImage() }
         }
         .fullScreenCover(item: $route) { route in
             switch route {

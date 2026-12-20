@@ -6,7 +6,8 @@
 
 1. `MoveMark.xcodeproj`를 Xcode 16 이상에서 엽니다. 폴더 동기화 그룹 방식이라 파일을 추가하면 자동으로 포함됩니다.
 2. Signing & Capabilities에서 Team을 고르고, 필요하면 Bundle ID(`com.leeo.movemark`)를 바꿉니다.
-3. 카메라는 실기기에서만 나타납니다. 시뮬레이터에서는 앨범이나 붙여넣기로 테스트하세요.
+3. 다른 앱의 공유하기에서 '옮겨줘'를 고르면 그 이미지로 바로 편집이 열립니다. 앱 그룹 `group.com.leeo.movemark`을 씁니다.
+4. 카메라는 실기기에서만 나타납니다. 시뮬레이터에서는 앨범이나 붙여넣기로 테스트하세요.
 
 요구사항: iOS 17 이상, SwiftUI + Observation.
 
@@ -20,7 +21,9 @@
 | `Rendering/ExportRenderer.swift` | 원본 해상도 내보내기와 지시 목록(범례) 합성 |
 | `Views/AnnotationCanvas.swift` | 드래그로 그리기, 이동, 끝점 조절 |
 | `Views/EditorView.swift`, `EditorToolbar.swift`, `LabelEditorView.swift` | 편집 화면 UI |
-| `Views/HomeView.swift` | 카메라, 앨범, 클립보드 입력 |
+| `Views/HomeView.swift` | 카메라, 앨범, 클립보드, 공유로 받은 이미지 입력 |
+| `MoveMarkShare/` | 공유 확장. 받은 이미지를 앱 그룹에 놓고 앱을 연다 |
+| `Shared/SharedInbox.swift` | 확장과 앱이 함께 쓰는 이미지 전달 자리 |
 
 ## Annotable과 다른 점
 
@@ -31,7 +34,7 @@
 
 ## 다음 후보
 
-- 사진 앱 편집 확장(Photo Editing Extension)과 공유 확장
+- 사진 앱 편집 확장(Photo Editing Extension)
 - 프로젝트 저장과 다시 편집(현재는 내보내기 전용)
 - 여러 장을 하나의 지시서로 묶기(이사, 정리, 매장 진열용)
 - 손가락으로 핀치 줌하며 정밀하게 편집
