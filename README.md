@@ -19,7 +19,10 @@
 | `Model/EditorModel.swift` | 편집 상태, 실행 취소/다시 실행, 선택, 순서 |
 | `Rendering/AnnotationRenderer.swift` | 화면과 내보내기에 함께 쓰는 그리기 코드와 히트 테스트 |
 | `Rendering/ExportRenderer.swift` | 원본 해상도 내보내기와 지시 목록(범례) 합성 |
-| `Views/AnnotationCanvas.swift` | 드래그로 그리기, 이동, 끝점 조절 |
+| `Model/Document.swift` | 사진과 주석 한 묶음. 회전, 자르기 |
+| `Views/AnnotationCanvas.swift` | 한 손가락으로 그리기, 이동, 끝점 조절. 두 손가락으로 확대, 이동 |
+| `Views/TouchSurface.swift` | 한 손가락과 두 손가락 터치를 가려 받는 면 |
+| `Views/CropView.swift` | 자르기와 회전 화면 |
 | `Views/EditorView.swift`, `EditorToolbar.swift`, `LabelEditorView.swift` | 편집 화면 UI |
 | `Views/HomeView.swift` | 카메라, 앨범, 클립보드, 공유로 받은 이미지 입력 |
 | `MoveMarkShare/` | 공유 확장. 받은 이미지를 앱 그룹에 놓고 앱을 연다 |
@@ -37,4 +40,3 @@
 - 사진 앱 편집 확장(Photo Editing Extension)
 - 프로젝트 저장과 다시 편집(현재는 내보내기 전용)
 - 여러 장을 하나의 지시서로 묶기(이사, 정리, 매장 진열용)
-- 손가락으로 핀치 줌하며 정밀하게 편집

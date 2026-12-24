@@ -72,6 +72,10 @@ enum Tool: String, CaseIterable, Identifiable {
     /// Tools that create an annotation with a single tap instead of a drag.
     var isTapTool: Bool { self == .text || self == .step }
 
+    /// Tools you usually use several times in a row keep going. The rest hand over to
+    /// 선택 after one shape, so the next touch adjusts it instead of drawing another.
+    var repeats: Bool { self == .move || self == .step || self == .pixelate }
+
     var kind: Annotation.Kind? {
         switch self {
         case .select: nil

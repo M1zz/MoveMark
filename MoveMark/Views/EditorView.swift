@@ -4,6 +4,7 @@ struct EditorView: View {
     @State private var model: EditorModel
     @Environment(\.dismiss) private var dismiss
     @State private var shareItem: ShareItem?
+    @State private var isCropping = false
 
     init(image: UIImage) {
         _model = State(initialValue: EditorModel(image: image))
@@ -28,6 +29,9 @@ struct EditorView: View {
                     LabelEditorView(model: model, id: id)
                         .presentationDetents([.medium])
                 }
+            }
+            .fullScreenCover(isPresented: $isCropping) {
+                CropView(document: model.document) { model.replaceDocument($0) }
             }
             .sheet(item: $shareItem) { item in
                 ShareSheet(items: [item.image])
@@ -67,6 +71,15 @@ struct EditorView: View {
             }
             .padding(.horizontal, 6)
             .background(.white.opacity(0.16), in: Capsule())
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button {
+                model.selectedID = nil
+                isCropping = true
+            } label: {
+                Image(systemName: "crop.rotate")
+            }
+            .accessibilityLabel("자르기와 회전")
         }
         ToolbarItem(placement: .confirmationAction) {
             Menu {

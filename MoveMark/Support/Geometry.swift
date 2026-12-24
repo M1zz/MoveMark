@@ -23,6 +23,9 @@ extension CGPoint {
         return distance(to: a + ab * t)
     }
 
+    /// Where a normalized point lands after the image turns a quarter turn counterclockwise.
+    var rotatedLeft: CGPoint { CGPoint(x: y, y: 1 - x) }
+
     func clamped(to range: ClosedRange<CGFloat> = 0...1) -> CGPoint {
         CGPoint(x: min(max(x, range.lowerBound), range.upperBound),
                 y: min(max(y, range.lowerBound), range.upperBound))

@@ -20,6 +20,25 @@ enum ImageProcessing {
         }
     }
 
+    /// The image turned a quarter turn counterclockwise.
+    static func rotatedLeft(_ image: UIImage) -> UIImage {
+        let size = image.size
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: CGSize(width: size.height, height: size.width), format: format).image { context in
+            context.cgContext.translateBy(x: 0, y: size.width)
+            context.cgContext.rotate(by: -.pi / 2)
+            image.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+
+    /// The part of the image inside `pixels`.
+    static func cropped(_ image: UIImage, to pixels: CGRect) -> UIImage? {
+        guard let cropped = image.cgImage?.cropping(to: pixels) else { return nil }
+        return UIImage(cgImage: cropped, scale: 1, orientation: .up)
+    }
+
     /// A fully pixelated copy of the image, clipped per annotation when drawing "가리기".
     static func pixelated(_ image: UIImage) -> UIImage? {
         guard let cgImage = image.cgImage else { return nil }

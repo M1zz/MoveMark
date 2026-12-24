@@ -3,8 +3,8 @@ import Observation
 
 @Observable
 final class EditorModel {
-    let image: UIImage
-    let pixelatedImage: UIImage
+    private(set) var image: UIImage
+    private(set) var pixelatedImage: UIImage
 
     var annotations: [Annotation] = []
     var tool: Tool = .move
@@ -15,8 +15,8 @@ final class EditorModel {
     /// Annotation whose text is being edited in the label sheet.
     var editingID: UUID?
 
-    private var undoStack: [[Annotation]] = []
-    private var redoStack: [[Annotation]] = []
+    private var undoStack: [Document] = []
+    private var redoStack: [Document] = []
 
     init(image: UIImage) {
         let normalized = ImageProcessing.normalized(image, maxDimension: 2400)
@@ -28,6 +28,11 @@ final class EditorModel {
 
     var canUndo: Bool { !undoStack.isEmpty }
     var canRedo: Bool { !redoStack.isEmpty }
+
+    /// The photo and its annotations as one value, for undo and for rotating or cropping.
+    var document: Document {
+        Document(image: image, pixelated: pixelatedImage, annotations: annotations)
+    }
 
     var selected: Annotation? {
         guard let selectedID else { return nil }
@@ -52,23 +57,34 @@ final class EditorModel {
     }
 
     func pushUndo(_ snapshot: [Annotation]) {
-        undoStack.append(snapshot)
+        undoStack.append(Document(image: image, pixelated: pixelatedImage, annotations: snapshot))
         if undoStack.count > 100 { undoStack.removeFirst() }
         redoStack.removeAll()
     }
 
     func undo() {
         guard let previous = undoStack.popLast() else { return }
-        redoStack.append(annotations)
-        annotations = previous
-        selectedID = nil
+        redoStack.append(document)
+        restore(previous)
     }
 
     func redo() {
         guard let next = redoStack.popLast() else { return }
-        undoStack.append(annotations)
-        annotations = next
+        undoStack.append(document)
+        restore(next)
+    }
+
+    private func restore(_ document: Document) {
+        image = document.image
+        pixelatedImage = document.pixelated
+        annotations = document.annotations
         selectedID = nil
+    }
+
+    /// Swaps in a rotated or cropped photo as one undo step.
+    func replaceDocument(_ document: Document) {
+        checkpoint()
+        restore(document)
     }
 
     // MARK: - Mutations
