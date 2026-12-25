@@ -8,15 +8,16 @@ struct CropView: View {
 
     @State private var document: Document
     /// Part of the photo to keep, normalized to the image.
-    @State private var crop = CropView.full
+    @State private var crop: CGRect
     @State private var didRotate = false
     @State private var drag: (grip: Grip, rect: CGRect)?
     @Environment(\.dismiss) private var dismiss
 
     private let onDone: (Document) -> Void
 
-    init(document: Document, onDone: @escaping (Document) -> Void) {
+    init(document: Document, crop: CGRect = CGRect(x: 0, y: 0, width: 1, height: 1), onDone: @escaping (Document) -> Void) {
         _document = State(initialValue: document)
+        _crop = State(initialValue: crop)
         self.onDone = onDone
     }
 

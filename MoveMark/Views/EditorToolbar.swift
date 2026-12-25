@@ -29,9 +29,11 @@ struct EditorToolbar: View {
                                 .font(.system(size: 20, weight: .medium))
                                 .frame(height: 24)
                             Text(tool.title)
-                                .font(.caption2.weight(.semibold))
+                                .font(.body.weight(.semibold))
+                                .fixedSize()
                         }
-                        .frame(width: 58, height: 52)
+                        .padding(.horizontal, 10)
+                        .frame(minWidth: 58, minHeight: 60)
                         .foregroundStyle(model.tool == tool ? Color.white : Color.primary)
                         .background(model.tool == tool ? Color.accentColor : Color.clear,
                                     in: RoundedRectangle(cornerRadius: 12))
@@ -62,7 +64,7 @@ struct EditorToolbar: View {
                         .frame(width: 34, height: 34)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(c.rawValue)
+                .accessibilityLabel(c.title)
             }
         }
     }
@@ -91,10 +93,10 @@ struct EditorToolbar: View {
         }
     }
 
-    private func actionButton(_ title: String, _ symbol: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
+    private func actionButton(_ title: LocalizedStringKey, _ symbol: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
         Button(role: role, action: action) {
             Label(title, systemImage: symbol)
-                .font(.footnote.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Color.secondary.opacity(0.15), in: Capsule())

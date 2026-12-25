@@ -12,9 +12,9 @@ struct LabelEditorView: View {
 
     private var suggestions: [String] {
         switch kind {
-        case .move: ["여기로 옮겨주세요", "이걸 여기로", "위 칸에 올려주세요", "버려주세요", "제자리에 정리"]
-        case .step: ["먼저 여기", "다음으로 여기", "마지막으로 여기"]
-        default: ["여기 확인해주세요", "이 부분 수정", "주의!", "이건 그대로 두세요"]
+        case .move: [String(localized: "여기로 옮겨주세요"), String(localized: "이걸 여기로"), String(localized: "위 칸에 올려주세요"), String(localized: "버려주세요"), String(localized: "제자리에 정리")]
+        case .step: [String(localized: "먼저 여기"), String(localized: "다음으로 여기"), String(localized: "마지막으로 여기")]
+        default: [String(localized: "여기 확인해주세요"), String(localized: "이 부분 수정"), String(localized: "주의!"), String(localized: "이건 그대로 두세요")]
         }
     }
 
@@ -22,7 +22,7 @@ struct LabelEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(kind == .move ? "예: 컵을 선반 위로" : "설명을 입력하세요", text: $text, axis: .vertical)
+                    TextField(kind == .move ? String(localized: "예: 컵을 선반 위로") : String(localized: "설명을 입력하세요"), text: $text, axis: .vertical)
                         .lineLimit(1...4)
                         .focused($focused)
                 }
@@ -39,7 +39,7 @@ struct LabelEditorView: View {
                     }
                 }
             }
-            .navigationTitle(kind == .move ? "어디로 옮길까요?" : "설명")
+            .navigationTitle(kind == .move ? String(localized: "어디로 옮길까요?") : String(localized: "설명"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

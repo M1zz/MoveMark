@@ -1,0 +1,32 @@
+{
+  "features": [
+    {
+      "id": "move-instruction",
+      "test": "MoveMarkTests/EditorModelTests",
+      "title": "물건을 어디로 옮길지 표시하고 되돌리기",
+      "steps": ["물건에서 놓을 자리까지 긋는다", "실행 취소와 다시 실행을 누른다"],
+      "expect": "순서 번호가 차례로 붙고, 취소하면 바로 전 상태로 돌아간다"
+    },
+    {
+      "id": "crop-rotate",
+      "test": "MoveMarkTests/DocumentTests",
+      "title": "사진 자르기와 회전",
+      "steps": ["표시를 한 뒤 사진을 돌리고 자른다"],
+      "expect": "표시가 사진 속 같은 자리에 그대로 붙어 있다"
+    },
+    {
+      "id": "share-image",
+      "test": "MoveMarkTests/ExportTests",
+      "title": "지시 목록이 붙은 이미지로 보내기",
+      "steps": ["공유에서 지시 목록 포함해서 공유를 고른다"],
+      "expect": "사진 크기 그대로 표시가 그려지고 아래에 번호별 목록이 붙는다"
+    },
+    {
+      "id": "receive-image",
+      "test": "MoveMarkTests/SharedInboxTests",
+      "title": "다른 앱에서 공유한 이미지 받기",
+      "steps": ["사진 앱에서 공유하기로 옮겨줘를 고른다"],
+      "expect": "받은 이미지가 한 번만 편집 화면으로 열린다"
+    }
+  ]
+}

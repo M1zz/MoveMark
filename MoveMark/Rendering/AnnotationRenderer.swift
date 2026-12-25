@@ -119,18 +119,23 @@ struct AnnotationRenderer {
                       radius: 11 * unit, in: &context)
         }
 
-        // Label below the target, or above it when there is no room.
-        let label = a.text.isEmpty ? "여기로" : a.text
+        // The label sits on the far side of the target so it never covers the arrowhead.
+        // When that side has no room, it goes to the other one.
+        let label = a.text.isEmpty ? String(localized: "여기로") : a.text
         drawBubble(label, color: color, in: &context) { size in
-            let below = CGPoint(x: e.x - size.width / 2, y: target.maxY + 6 * unit)
-            if below.y + size.height <= imageRect.maxY { return below }
-            return CGPoint(x: e.x - size.width / 2, y: target.minY - 6 * unit - size.height)
+            let x = e.x - size.width / 2
+            let above = target.minY - 6 * unit - size.height
+            let below = target.maxY + 6 * unit
+            let fitsAbove = above >= imageRect.minY
+            let fitsBelow = below + size.height <= imageRect.maxY
+            let goesAbove = s.y > e.y ? fitsAbove || !fitsBelow : !fitsBelow
+            return CGPoint(x: x, y: goesAbove ? above : below)
         }
     }
 
     private func drawText(_ a: Annotation, in context: inout GraphicsContext) {
         let c = point(a.start)
-        let label = a.text.isEmpty ? "텍스트" : a.text
+        let label = a.text.isEmpty ? String(localized: "텍스트") : a.text
         drawBubble(label, color: a.color, in: &context) { size in
             CGPoint(x: c.x - size.width / 2, y: c.y - size.height / 2)
         }

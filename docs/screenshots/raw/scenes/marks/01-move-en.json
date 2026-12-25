@@ -1,0 +1,30 @@
+[
+ {
+  "kind": "move",
+  "from": [
+   0.225,
+   0.612
+  ],
+  "to": [
+   0.55,
+   0.41
+  ],
+  "color": "red",
+  "text": "Mug goes on the shelf",
+  "bend": 0.34
+ },
+ {
+  "kind": "move",
+  "from": [
+   0.51,
+   0.855
+  ],
+  "to": [
+   0.82,
+   0.86
+  ],
+  "color": "blue",
+  "text": "Box in the corner",
+  "bend": 0.22
+ }
+]

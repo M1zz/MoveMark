@@ -7,7 +7,11 @@ struct EditorView: View {
     @State private var isCropping = false
 
     init(image: UIImage) {
-        _model = State(initialValue: EditorModel(image: image))
+        self.init(model: EditorModel(image: image))
+    }
+
+    init(model: EditorModel) {
+        _model = State(initialValue: model)
     }
 
     var body: some View {
@@ -42,12 +46,14 @@ struct EditorView: View {
 
     private var hint: some View {
         Text(model.tool.hint)
-            .font(.footnote.weight(.medium))
+            .font(.body.weight(.medium))
+            .multilineTextAlignment(.center)
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(.black.opacity(0.55), in: Capsule())
+            .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 16))
             .padding(.top, 8)
+            .padding(.horizontal, 12)
             .allowsHitTesting(false)
     }
 
@@ -101,7 +107,7 @@ struct EditorView: View {
         }
     }
 
-    private func historyButton(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+    private func historyButton(_ symbol: String, label: LocalizedStringKey, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
