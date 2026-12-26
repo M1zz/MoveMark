@@ -143,3 +143,38 @@ https://m1zz.github.io/MoveMark/docs/site/en/privacy.html
 
 <!-- 사용자 신고 (2026-12-26): 내용 문항 전부 해당 없음. -->
 해당 없음
+
+## 심사 메모
+
+Hello,
+
+Thank you for reviewing our app. Here is the information you asked for.
+
+1. Screen recording
+A recording made on a physical device is attached to our reply in App Store Connect. It starts with launching the app and shows the typical user flow. The app has no account registration, login or account deletion, and no paid content. Images a user marks up are not posted or shown to other users inside the app, so there is no reporting or blocking feature.
+
+2. Purpose and audience
+MoveMark turns a photo into clear visual instructions. It is for anyone who needs to show another person where something should go: people moving house, families organizing a room, and shop staff rearranging a display. "Put this over there" is hard to explain in words. In MoveMark the user drags once from an item to its new spot, and the app draws the arrow, the drop area, a number and a label. The result is one image, with an optional numbered to-do list below it, that the user can send to someone.
+
+3. How to use the main features
+No login, setup or sample file is needed. Any photo works.
+- Open an image: tap Take a Photo, Choose from Library, or Paste Copied Image. You can also share an image to MoveMark from another app, such as Photos.
+- Give an instruction: with the Move tool, drag from an item to where it should go. Type a note or tap a Quick Text suggestion, then tap Done.
+- Add other marks: choose Arrow, Box, Circle, Text, Number, Blur or Spotlight in the bottom toolbar, and pick a color. Use Select to move, edit or delete a mark.
+- Adjust the photo: pinch to zoom, or tap the Crop and Rotate button at the top. Undo and Redo are also at the top.
+- Share: tap the share button, then Share Image Only or Share with Instruction List.
+The camera is used only to take a photo in the app. Permission to add to Photos is used only when the user chooses Save Image in the share sheet.
+
+4. External services
+None. The app has no server, analytics, ads, authentication, payment processor, data provider or AI service. Images are edited on the device with Apple frameworks. They leave the app only when the user shares them through the system share sheet.
+
+5. Regional differences
+None. The app works the same way in all regions. Only the interface language changes (English and Korean).
+
+6. Regulated industry and third-party material
+Not applicable. The app is not in a regulated industry and includes no protected third-party material.
+
+7. In-App Purchase
+None. The app is free and has no purchases or subscriptions.
+
+Thank you.
